@@ -4,11 +4,18 @@ const controller = require('../controllers/reclamationController');
 const { authenticate } = require('../middleware/auth');
 const { authorize } = require('../middleware/authorize');
 
-// Users must be authenticated to make a reclamation
-router.post('/', authenticate, authorize(['client', 'admin']), controller.createReclamation);
-router.get('/', authenticate, authorize(['admin']), controller.getReclamations); // Admin only
-router.get('/:id', authenticate, controller.getReclamationById);
-router.put('/:id', authenticate, controller.updateReclamation); // (Optionally: admin/client)
+// Public routes
+router.get('/:id', controller.getReclamationById);
+
+// Authenticated user routes
+router.post('/', authenticate, controller.createReclamation);
+router.get('/my/reclamations', authenticate, controller.getMyReclamations);
+router.post('/:id/comments', authenticate, controller.addComment);
+
+// Admin only routes
+router.get('/', authenticate, authorize(['admin']), controller.getReclamations);
+router.put('/:id', authenticate, authorize(['admin']), controller.updateReclamation);
 router.delete('/:id', authenticate, authorize(['admin']), controller.deleteReclamation);
 
 module.exports = router;
+

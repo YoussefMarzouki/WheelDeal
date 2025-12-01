@@ -20,8 +20,8 @@ app.use(express.json());
 connectDB();
 
 const limiter = rateLimit({
-  windowMs: 5 * 60 * 1000, // 5 minutes
-  max: 100, // limit each IP to 100 requests per windowMs
+  windowMs: 5 * 60 * 1000, 
+  max: 100, 
 });
 app.use(limiter);
 
@@ -35,7 +35,7 @@ app.use('/api/users', require('./routes/users'));
 app.use('/api/cars', require('./routes/cars'));
 app.use('/api/announcements', require('./routes/announcements'));
 app.use('/api/resources', require('./routes/resources'));
-app.use('/api/reclamations', require('./routes/reclamations'));
+app.use('/api/reclamations', require('./routes/reclamation'));
 
 app.use(errorHandler);
 
